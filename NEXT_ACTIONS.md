@@ -4,14 +4,14 @@ Based on AST analysis, here are the concrete next steps.
 
 ## Summary
 
-- **Files Present:** 24/26 (92.3%)
-- **Function parity:** 757/880 matched (target 1226) — 86.0%
-- **Class/type parity:** 69/90 matched (target 119) — 76.7%
-- **Combined symbol parity:** 826/970 matched (target 1345) — 85.2%
-- **Average inline-code cosine:** 0.12 (function body across 24 matched files)
-- **Average documentation cosine:** 0.38 (doc text across 24 matched files)
+- **Files Present:** 22/26 (84.6%)
+- **Function parity:** 614/880 matched (target 962) — 69.8%
+- **Class/type parity:** 68/90 matched (target 97) — 75.6%
+- **Combined symbol parity:** 682/970 matched (target 1059) — 70.3%
+- **Average inline-code cosine:** 0.10 (function body across 22 matched files)
+- **Average documentation cosine:** 0.41 (doc text across 22 matched files)
 - **Cheat-zeroed Files:** 1
-- **Critical Issues:** 24 files with <0.60 function similarity
+- **Critical Issues:** 22 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
 - **Excellent:** 0 files with >=0.85 function similarity
 
@@ -32,14 +32,14 @@ Every matched file is listed below with function and type symbol parity.
 ### 1. map.slice
 
 - **Target:** `map.Slice`
-- **Similarity:** 0.09
+- **Similarity:** 0.04
 - **Dependents:** 5
-- **Priority Score:** 5107609.0
-- **Functions:** 62/72 matched (target 101)
-- **Missing functions:** `into_iter`, `into_iter`, `default`, `default`, `eq`, `eq`, `eq`, `eq`, `check`, `check_mut`
-- **Types:** 4/4 matched (target 9)
+- **Priority Score:** 5207609.5
+- **Functions:** 52/72 matched (target 78)
+- **Missing functions:** `into_iter`, `into_iter`, `default`, `default`, `eq`, `eq`, `eq`, `eq`, `slice_index`, `check`, `slice_index_mut`, `check_mut`, `slice_new`, `slice_new_mut`, `slice_get_index_mut`, `slice_split_first`, `slice_split_first_mut`, `slice_split_last`, `slice_split_last_mut`, `slice_get_range`
+- **Types:** 4/4 matched (target 8)
 - **Missing types:** _none_
-- **Tests:** 10/12 matched
+- **Tests:** 0/12 matched
 
 ### 2. rayon.set
 
@@ -71,46 +71,69 @@ Every matched file is listed below with function and type symbol parity.
 - **Similarity:** 0.04
 - **Dependents:** 0
 - **Priority Score:** 96809.6
-- **Functions:** 48/57 matched (target 79)
+- **Functions:** 48/57 matched (target 73)
 - **Missing functions:** `new`, `new`, `new`, `new`, `new`, `new`, `new`, `size_hint`, `fmt`
-- **Types:** 11/11 matched (target 12)
+- **Types:** 11/11 matched
 - **Missing types:** _none_
 
 ### 5. set.slice
 
 - **Target:** `set.Slice`
-- **Similarity:** 0.06
+- **Similarity:** 0.05
 - **Dependents:** 0
-- **Priority Score:** 74509.4
-- **Functions:** 34/41 matched (target 62)
-- **Missing functions:** `into_iter`, `default`, `eq`, `eq`, `eq`, `eq`, `check`
-- **Types:** 4/4 matched (target 5)
+- **Priority Score:** 84509.5
+- **Functions:** 33/41 matched (target 52)
+- **Missing functions:** `into_iter`, `default`, `eq`, `eq`, `eq`, `eq`, `slice_index`, `check`
+- **Types:** 4/4 matched
 - **Missing types:** _none_
-- **Tests:** 1/2 matched
+- **Tests:** 0/2 matched
 
-### 6. map
+### 6. arbitrary
 
-- **Target:** `indexmap.Map`
+- **Target:** `Arbitrary`
+- **Similarity:** 0.00
+- **Dependents:** 0
+- **Priority Score:** 60810.0
+- **Functions:** 2/8 matched (target 2)
+- **Missing functions:** `arbitrary`, `arbitrary_take_rest`, `arbitrary`, `arbitrary_take_rest`, `arbitrary`, `arbitrary`
+- **Types:** 0/0 matched (target 4)
+- **Missing types:** _none_
+
+### 7. map
+
+- **Target:** `Map`
 - **Similarity:** 0.08
 - **Dependents:** 0
 - **Priority Score:** 51409.2
-- **Functions:** 108/112 matched (target 148)
+- **Functions:** 108/112 matched (target 141)
 - **Missing functions:** `fmt`, `index`, `index_mut`, `extend`
-- **Types:** 2/2 matched (target 3)
+- **Types:** 2/2 matched
 - **Missing types:** _none_
 
-### 7. map.iter
+### 8. borsh
+
+- **Target:** `Borsh`
+- **Similarity:** 0.02
+- **Dependents:** 0
+- **Priority Score:** 40709.8
+- **Functions:** 3/7 matched
+- **Missing functions:** `serialize`, `serialize`, `map_borsh_roundtrip`, `set_borsh_roundtrip`
+- **Types:** 0/0 matched (target 4)
+- **Missing types:** _none_
+- **Tests:** 0/2 matched
+
+### 9. map.iter
 
 - **Target:** `map.Iter`
 - **Similarity:** 0.05
 - **Dependents:** 0
 - **Priority Score:** 38109.5
-- **Functions:** 64/67 matched (target 162)
+- **Functions:** 64/67 matched (target 155)
 - **Missing functions:** `new`, `new`, `new`
-- **Types:** 14/14 matched (target 15)
+- **Types:** 14/14 matched
 - **Missing types:** _none_
 
-### 8. map.mutable
+### 10. map.mutable
 
 - **Target:** `map.Mutable`
 - **Similarity:** 0.06
@@ -121,74 +144,51 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 5/5 matched
 - **Missing types:** _none_
 
-### 9. set
+### 11. set
 
-- **Target:** `indexmap.Set`
+- **Target:** `Set`
 - **Similarity:** 0.19
 - **Dependents:** 0
 - **Priority Score:** 30208.1
-- **Functions:** 97/99 matched (target 149)
+- **Functions:** 97/99 matched (target 133)
 - **Missing functions:** `fmt`, `extend`
-- **Types:** 3/3 matched (target 4)
+- **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 10. map.tests
-
-- **Target:** `map.MapTests`
-- **Similarity:** 0.27
-- **Dependents:** 0
-- **Priority Score:** 27007.3
-- **Functions:** 67/67 matched (target 74)
-- **Missing functions:** _none_
-- **Types:** 1/3 matched (target 4)
-- **Missing types:** `K`, `V`
-- **Tests:** 63/63 matched
-
-### 11. inner
+### 12. inner
 
 - **Target:** `inner.Inner`
 - **Similarity:** 0.18
 - **Dependents:** 0
 - **Priority Score:** 25808.2
-- **Functions:** 53/55 matched (target 68)
+- **Functions:** 53/55 matched (target 66)
 - **Missing functions:** `par_drain`, `assert_send_sync`
-- **Types:** 3/3 matched (target 4)
+- **Types:** 3/3 matched
 - **Missing types:** _none_
 - **Tests:** 0/1 matched
 
-### 12. serde
+### 13. serde
 
-- **Target:** `indexmap.Serde`
+- **Target:** `Serde`
 - **Similarity:** 0.21
 - **Dependents:** 0
 - **Priority Score:** 21507.9
-- **Functions:** 11/11 matched (target 46)
+- **Functions:** 11/11 matched (target 36)
 - **Missing functions:** _none_
-- **Types:** 2/4 matched
+- **Types:** 2/4 matched (target 3)
 - **Missing types:** `Value`, `Deserializer`
 
-### 13. arbitrary
+### 14. map.raw_entry_v1
 
-- **Target:** `indexmap.Arbitrary`
-- **Similarity:** 0.04
+- **Target:** `map.RawEntryV1`
+- **Similarity:** 0.14
 - **Dependents:** 0
-- **Priority Score:** 20809.6
-- **Functions:** 6/8 matched (target 11)
-- **Missing functions:** `arbitrary`, `arbitrary`
-- **Types:** 0/0 matched (target 6)
+- **Priority Score:** 15308.6
+- **Functions:** 45/46 matched (target 56)
+- **Missing functions:** `assert_send_sync`
+- **Types:** 7/7 matched (target 9)
 - **Missing types:** _none_
-
-### 14. set.tests
-
-- **Target:** `set.SetTests`
-- **Similarity:** 0.32
-- **Dependents:** 0
-- **Priority Score:** 15806.8
-- **Functions:** 57/57 matched
-- **Missing functions:** _none_
-- **Types:** 0/1 matched
-- **Missing types:** `Item`
-- **Tests:** 53/53 matched
+- **Tests:** 0/1 matched
 
 ### 15. map.entry
 
@@ -213,31 +213,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 1/2 matched
 - **Missing types:** `Value`
 
-### 17. borsh
-
-- **Target:** `indexmap.Borsh`
-- **Similarity:** 0.06
-- **Dependents:** 0
-- **Priority Score:** 10709.4
-- **Functions:** 6/7 matched (target 19)
-- **Missing functions:** `serialize`
-- **Types:** 0/0 matched (target 7)
-- **Missing types:** _none_
-- **Tests:** 2/2 matched
-
-### 18. map.raw_entry_v1
-
-- **Target:** `map.RawEntryV1`
-- **Similarity:** 0.14
-- **Dependents:** 0
-- **Priority Score:** 5308.6
-- **Functions:** 46/46 matched (target 63)
-- **Missing functions:** _none_
-- **Types:** 7/7 matched (target 10)
-- **Missing types:** _none_
-- **Tests:** 1/1 matched
-
-### 19. inner.entry
+### 17. inner.entry
 
 - **Target:** `inner.Entry`
 - **Similarity:** 0.17
@@ -248,7 +224,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 2/2 matched
 - **Missing types:** _none_
 
-### 20. set.mutable
+### 18. set.mutable
 
 - **Target:** `set.Mutable`
 - **Similarity:** 0.17
@@ -259,7 +235,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 21. inner.extract
+### 19. inner.extract
 
 - **Target:** `inner.Extract`
 - **Similarity:** 0.08
@@ -270,31 +246,31 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 1/1 matched
 - **Missing types:** _none_
 
-### 22. util
+### 20. util
 
-- **Target:** `indexmap.Util`
+- **Target:** `Util`
 - **Similarity:** 0.37
 - **Dependents:** 0
 - **Priority Score:** 406.3
-- **Functions:** 4/4 matched (target 14)
+- **Functions:** 4/4 matched
 - **Missing functions:** _none_
-- **Types:** 0/0 matched (target 7)
+- **Types:** 0/0 matched (target 6)
 - **Missing types:** _none_
 
-### 23. sval
+### 21. sval
 
-- **Target:** `indexmap.Sval`
+- **Target:** `Sval`
 - **Similarity:** 0.07
 - **Dependents:** 0
 - **Priority Score:** 209.3
-- **Functions:** 2/2 matched (target 18)
+- **Functions:** 2/2 matched (target 4)
 - **Missing functions:** _none_
-- **Types:** 0/0 matched (target 3)
+- **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
-### 24. macros
+### 22. macros
 
-- **Target:** `indexmap.Macros [ZERO]`
+- **Target:** `Macros [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 0
 - **Priority Score:** 10.0
